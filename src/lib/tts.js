@@ -43,7 +43,7 @@ export function speakText(text, force = true) {
   // Pengaturan nada dan kecepatan
   const isTunanetra = localStorage.getItem('ab_tunanetra_mode') === 'true';
   utterance.pitch = 1.0;
-  utterance.rate = isTunanetra ? 1.6 : 0.95; // Kecepatan tinggi untuk tunanetra, normal untuk asisten biasa
+  utterance.rate = isTunanetra ? 1.0 : 0.95; // Dinormalkan menjadi 1.0 untuk tunanetra agar lebih mudah dipahami
 
   currentUtterance = utterance;
   window.speechSynthesis.speak(utterance);
