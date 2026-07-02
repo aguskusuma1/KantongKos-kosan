@@ -740,7 +740,7 @@ export default function TunanetraAccessibility({
                     : isSpecial 
                       ? 'var(--panel-track-bg)' 
                       : 'var(--panel-item-bg)',
-                  color: isHovered ? 'white' : 'var(--text-primary)',
+                  color: isHovered ? 'var(--text-on-primary)' : 'var(--text-primary)',
                   border: isHovered 
                     ? '1px solid var(--primary)' 
                     : '1px solid var(--surface-border)',

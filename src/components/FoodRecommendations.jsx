@@ -511,7 +511,7 @@ export default function FoodRecommendations() {
                   justifyContent: 'center',
                   gap: '8px',
                   background: 'var(--primary)',
-                  color: 'white',
+                  color: 'var(--text-on-primary)',
                   textDecoration: 'none',
                   padding: '14px',
                   borderRadius: '16px',

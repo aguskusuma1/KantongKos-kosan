@@ -252,7 +252,7 @@ export default function ExpenseHistory({ expenses, totalBudget, onDeleteExpense,
                       </button>
                       <button 
                         onClick={() => handleSaveEdit(exp.id)} 
-                        style={{ background: 'var(--success)', border: 'none', padding: '6px 12px', borderRadius: 'var(--radius-sm)', cursor: 'pointer', color: 'white', display: 'flex', alignItems: 'center', gap: '4px' }}
+                        style={{ background: 'var(--success)', border: 'none', padding: '6px 12px', borderRadius: 'var(--radius-sm)', cursor: 'pointer', color: 'var(--text-on-success)', display: 'flex', alignItems: 'center', gap: '4px' }}
                         aria-label="Simpan perubahan pengeluaran"
                       >
                         <Check size={14} /> Simpan

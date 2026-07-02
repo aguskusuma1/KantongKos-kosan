@@ -98,7 +98,7 @@ export default function SettingsModal({
                       borderRadius: 'var(--radius-sm)',
                       border: '1px solid var(--surface-border)',
                       background: isSelected ? 'var(--primary)' : 'var(--panel-track-bg)',
-                      color: isSelected ? 'white' : 'var(--text-primary)',
+                      color: isSelected ? 'var(--text-on-primary)' : 'var(--text-primary)',
                       cursor: 'pointer',
                       transition: 'all 0.2s'
                     }}
