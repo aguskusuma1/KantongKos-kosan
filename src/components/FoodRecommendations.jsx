@@ -1,21 +1,200 @@
 import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Utensils, MapPin, Tag, Flame, Coffee, Pizza, ShoppingBag, Star, Leaf, X, ExternalLink, BadgeCheck } from 'lucide-react';
+import { 
+  Utensils, MapPin, Tag, Flame, Coffee, Pizza, ShoppingBag, Star, Leaf, X, 
+  ExternalLink, BadgeCheck, Search, ChefHat, BookOpen, Info, Clock, Coins, ChevronRight 
+} from 'lucide-react';
+import { speakText } from '../lib/tts';
+
+// Static Recipes Data - Room temp friendly, budget, easy ingredients
+const recipes = [
+  {
+    id: 1,
+    name: 'Orak-Arik Telur Tempe Tahu',
+    cost: 'Rp 8.000 - Rp 10.000',
+    servings: '1-2 Porsi',
+    tags: ['Telur', 'Tahu', 'Tempe'],
+    time: '15 Menit',
+    desc: 'Orak-arik protein komplit yang gurih dan lezat. Bahan awet disimpan tanpa kulkas.',
+    ingredients: [
+      '2 butir telur ayam',
+      '1/2 papan tempe (potong dadu kecil)',
+      '2 buah tahu putih (potong dadu kecil)',
+      '2 siung bawang putih (iris tipis)',
+      '3 siung bawang merah (iris tipis)',
+      '3 buah cabai rawit (iris tipis)',
+      '2 sdm kecap manis',
+      'Garam, penyedap rasa, dan lada bubuk secukupnya',
+      'Minyak goreng secukupnya'
+    ],
+    steps: [
+      'Goreng tahu dan tempe setengah matang terlebih dahulu agar tidak mudah hancur saat diaduk, lalu tiriskan.',
+      'Panaskan sedikit minyak, tumis bawang merah, bawang putih, dan cabai rawit hingga harum dan layu.',
+      'Sisihkan tumisan bumbu ke pinggir wajan, masukkan telur. Orak-arik telur hingga matang bergumpal.',
+      'Masukkan tahu dan tempe goreng setengah matang tadi, lalu aduk rata dengan telur.',
+      'Tambahkan kecap manis, garam, penyedap rasa, dan sedikit lada bubuk. Aduk rata hingga meresap.',
+      'Angkat dan sajikan selagi hangat.'
+    ],
+    fridgeFreeTips: 'Tahu putih rentan asam di suhu ruang. Untuk menyimpannya seharian tanpa kulkas, rendam tahu dalam wadah berisi air bersih dingin dan ganti airnya setiap 12 jam. Telur dan tempe aman disimpan di suhu ruang kering.'
+  },
+  {
+    id: 2,
+    name: 'Tumis Kangkung Tempe Gurih',
+    cost: 'Rp 6.000 - Rp 8.000',
+    servings: '1-2 Porsi',
+    tags: ['Tempe', 'Sayur'],
+    time: '10 Menit',
+    desc: 'Sayuran segar dipadu tempe goreng renyah yang cepat disajikan dan padat gizi.',
+    ingredients: [
+      '1 ikat kangkung (siangi daun dan batang muda)',
+      '1/2 papan tempe (potong dadu)',
+      '3 siung bawang merah (iris tipis)',
+      '2 siung bawang putih (iris tipis)',
+      '3 buah cabai merah (iris serong)',
+      '1 sdm saus tiram',
+      '1/2 sdt garam & 1/2 sdt gula',
+      '50 ml air',
+      'Minyak goreng secukupnya'
+    ],
+    steps: [
+      'Goreng tempe dadu sampai matang kekuningan, tiriskan.',
+      'Tumis bawang putih, bawang merah, dan cabai merah dengan sedikit minyak hingga harum.',
+      'Masukkan kangkung dan tempe goreng, aduk cepat.',
+      'Tambahkan saus tiram, garam, gula, dan tuangkan air sedikit.',
+      'Masak dengan api besar selama 2-3 menit saja agar kangkung tetap renyah dan berwarna hijau segar. Angkat segera.'
+    ],
+    fridgeFreeTips: 'Kangkung cepat layu. Bungkus batang kangkung dengan tisu basah atau kertas koran lembap, simpan di tempat sejuk terlindung dari matahari langsung, dan masak maksimal 24 jam setelah dibeli.'
+  },
+  {
+    id: 3,
+    name: 'Tahu Telur Bumbu Kecap Kacang',
+    cost: 'Rp 7.000 - Rp 9.000',
+    servings: '1 Porsi',
+    tags: ['Telur', 'Tahu'],
+    time: '15 Menit',
+    desc: 'Tahu telur dadar khas Jawa Timur disiram saus kacang kecap yang gurih-manis mantap.',
+    ingredients: [
+      '1 butir telur ayam',
+      '1 buah tahu putih sedang (potong dadu kecil)',
+      'Segenggam tauge (rendam air panas sebentar, tiriskan)',
+      '2 sdm kacang tanah goreng',
+      '1 siung bawang putih (goreng utuh)',
+      '2 buah cabai rawit (goreng utuh)',
+      '3 sdm kecap manis',
+      'Secukupnya garam & air matang hangat',
+      'Minyak goreng secukupnya'
+    ],
+    steps: [
+      'Kocok telur bersama sedikit garam, masukkan potongan tahu putih. Aduk rata.',
+      'Goreng adonan tahu telur di wajan datar hingga kedua sisinya matang kecokelatan. Angkat, taruh di piring.',
+      'Untuk saus: Ulek kacang tanah goreng, bawang putih goreng, cabai rawit, dan garam hingga halus.',
+      'Tambahkan kecap manis dan air hangat sedikit demi sedikit sambil diulek rata hingga bumbu mengental.',
+      'Siram bumbu kacang di atas tahu telur goreng, taburi tauge di atasnya. Siap disajikan.'
+    ],
+    fridgeFreeTips: 'Kacang tanah goreng, kecap manis, bawang putih, dan cabai tahan lama disimpan di wadah kering. Tahu disimpan di wadah dengan rendaman air bersih dingin.'
+  },
+  {
+    id: 4,
+    name: 'Semur Tahu Tempe Sederhana',
+    cost: 'Rp 8.000 - Rp 10.000',
+    servings: '2 Porsi',
+    tags: ['Tahu', 'Tempe'],
+    time: '25 Menit',
+    desc: 'Lauk semur manis gurih yang meresap sempurna. Tahan disimpan untuk dimakan seharian.',
+    ingredients: [
+      '1 papan tempe (potong segitiga/kotak)',
+      '4 buah tahu putih (potong diagonal)',
+      '4 siung bawang merah (iris tipis)',
+      '2 siung bawang putih (iris tipis)',
+      '4 sdm kecap manis',
+      '1 lembar daun salam & 1 batang serai (memarkan)',
+      '1/2 sdt ketumbar bubuk',
+      'Garam, gula pasir, kaldu bubuk secukupnya',
+      '300 ml air',
+      'Minyak secukupnya untuk menumis'
+    ],
+    steps: [
+      'Goreng tahu dan tempe setengah matang agar berkulit tapi jangan terlalu kering, tiriskan.',
+      'Tumis bawang putih, bawang merah, daun salam, dan serai di panci kecil sampai harum.',
+      'Tuangkan air, lalu tambahkan kecap manis, ketumbar bubuk, garam, gula, dan kaldu bubuk. Aduk rata.',
+      'Masukkan tahu dan tempe goreng. Kecilkan api kompor.',
+      'Masak perlahan hingga air menyusut setengahnya dan meresap ke tahu tempe (sekitar 15-20 menit). Angkat.'
+    ],
+    fridgeFreeTips: 'Kandungan gula dan kecap dalam semur bertindak sebagai pengawet alami. Masakan ini awet disimpan seharian di suhu ruang kos, cukup panaskan kembali di sore hari jika ingin dikonsumsi lagi.'
+  },
+  {
+    id: 5,
+    name: 'Telur Dadar Sayur Tebal',
+    cost: 'Rp 6.000 - Rp 8.000',
+    servings: '2 Porsi',
+    tags: ['Telur', 'Sayur'],
+    time: '15 Menit',
+    desc: 'Dadar telur yang tebal dan montok dengan isian parutan wortel dan kol yang kaya serat.',
+    ingredients: [
+      '3 butir telur ayam',
+      '1 buah wortel kecil (parut kasar)',
+      '1 lembar kol / kubis (iris tipis halus)',
+      '1 batang daun bawang (iris halus)',
+      '3 siung bawang merah (iris tipis)',
+      '1 sdm tepung terigu (larutkan dengan 1 sdm air)',
+      'Garam, merica, penyedap rasa secukupnya',
+      'Minyak goreng secukupnya'
+    ],
+    steps: [
+      'Kocok telur bersama larutan tepung terigu, garam, merica, dan penyedap rasa hingga merata.',
+      'Masukkan wortel parut, irisan kol, daun bawang, dan bawang merah. Aduk hingga rata.',
+      'Panaskan minyak agak banyak dalam wajan dengan api sedang-kecil.',
+      'Tuang adonan telur dan sayur, ratakan. Tutup wajan sebentar agar bagian dalam matang sempurna.',
+      'Balik telur dengan hati-hati setelah bagian bawahnya kering kecokelatan. Masak hingga matang merata.'
+    ],
+    fridgeFreeTips: 'Wortel dan kol merupakan sayuran keras yang sangat tahan disimpan di suhu ruang berhari-hari. Taruh di wadah terbuka dengan sirkulasi udara baik agar tidak lembap dan membusuk.'
+  },
+  {
+    id: 6,
+    name: 'Sayur Bening Bayam Wortel',
+    cost: 'Rp 5.000 - Rp 7.000',
+    servings: '2 Porsi',
+    tags: ['Sayur'],
+    time: '10 Menit',
+    desc: 'Sup sayur bening yang menyegarkan tubuh, murah meriah, dan sangat mudah dibuat.',
+    ingredients: [
+      '1 ikat bayam segar (siangi daunnya)',
+      '1 buah wortel (kupas, iris bulat tipis)',
+      '3 siung bawang merah (iris tipis)',
+      '2 ruas jari temu kunci (memarkan)',
+      '1 sdt garam & 1 sdt gula pasir',
+      '400 ml air'
+    ],
+    steps: [
+      'Didihkan air di panci, masukkan irisan bawang merah dan temu kunci hingga harum.',
+      'Masukkan irisan wortel terlebih dahulu karena teksturnya keras. Masak sampai setengah empuk.',
+      'Masukkan bayam, lalu masukkan garam dan gula pasir. Aduk rata.',
+      'Masak sebentar saja (sekitar 1-2 menit setelah mendidih kembali) agar bayam tetap hijau segar dan nutrisinya optimal. Angkat.'
+    ],
+    fridgeFreeTips: 'Sayur bayam yang sudah matang tidak boleh dikonsumsi atau dihangatkan kembali setelah lewat dari 5 jam karena kandungan zat kimianya dapat bereaksi dengan udara. Masak secukupnya untuk sekali makan. Simpan bayam mentah terbungkus kertas kering.'
+  }
+];
 
 export default function FoodRecommendations() {
+  const [activeTab, setActiveTab] = useState('masak'); // Default tab set to 'masak' as requested by user
   const [activeCategory, setActiveCategory] = useState('Terdekat');
   const [selectedFood, setSelectedFood] = useState(null);
 
-  // Gojek-style categories with icons
+  // States for Cook Yourself / Recipe Book
+  const [selectedRecipe, setSelectedRecipe] = useState(null);
+  const [recipeFilter, setRecipeFilter] = useState('Semua');
+  const [searchQuery, setSearchQuery] = useState('');
+
+  // Gojek-style categories for buying food
   const categories = [
-    { id: 'Terdekat', name: 'Terdekat', icon: <MapPin size={24} />, color: '#3b82f6' }, // blue
-    { id: 'Terlaris', name: 'Terlaris', icon: <Flame size={24} />, color: '#ef4444' }, // red
-    { id: 'Aneka Nasi', name: 'Aneka Nasi', icon: <Utensils size={24} />, color: '#f59e0b' }, // yellow
-    { id: 'Camilan', name: 'Camilan', icon: <ShoppingBag size={24} />, color: '#8b5cf6' }, // purple
-    { id: 'Minuman', name: 'Minuman', icon: <Coffee size={24} />, color: '#06b6d4' }, // cyan
-    { id: 'Sehat', name: 'Menu Sehat', icon: <Leaf size={24} />, color: '#22c55e' }, // green
-    { id: 'Halal', name: 'Menu Halal', icon: <BadgeCheck size={24} />, color: '#14b8a6' }, // teal
-    { id: 'Cepat Saji', name: 'Cepat Saji', icon: <Pizza size={24} />, color: '#f97316' }, // orange
+    { id: 'Terdekat', name: 'Terdekat', icon: <MapPin size={24} />, color: '#3b82f6' },
+    { id: 'Terlaris', name: 'Terlaris', icon: <Flame size={24} />, color: '#ef4444' },
+    { id: 'Aneka Nasi', name: 'Aneka Nasi', icon: <Utensils size={24} />, color: '#f59e0b' },
+    { id: 'Camilan', name: 'Camilan', icon: <ShoppingBag size={24} />, color: '#8b5cf6' },
+    { id: 'Minuman', name: 'Minuman', icon: <Coffee size={24} />, color: '#06b6d4' },
+    { id: 'Sehat', name: 'Menu Sehat', icon: <Leaf size={24} />, color: '#22c55e' },
+    { id: 'Halal', name: 'Menu Halal', icon: <BadgeCheck size={24} />, color: '#14b8a6' },
+    { id: 'Cepat Saji', name: 'Cepat Saji', icon: <Pizza size={24} />, color: '#f97316' },
   ];
 
   const recommendations = [
@@ -281,126 +460,414 @@ export default function FoodRecommendations() {
     }
   ];
 
+  // Filtering for Buy Food
   const filteredRecommendations = recommendations.filter(item => item.category.includes(activeCategory));
+
+  // Filtering for Recipes
+  const filteredRecipes = recipes.filter(recipe => {
+    const query = searchQuery.toLowerCase().trim();
+    const matchesSearch = recipe.name.toLowerCase().includes(query) ||
+                          recipe.desc.toLowerCase().includes(query) ||
+                          recipe.tags.some(tag => tag.toLowerCase().includes(query)) ||
+                          recipe.ingredients.some(ing => ing.toLowerCase().includes(query));
+                          
+    if (recipeFilter === 'Semua') return matchesSearch;
+    
+    // Ingredient matching
+    const matchesFilter = recipe.tags.some(tag => {
+      // Map filter word 'Sayur' to check for tags starting with 'Sayur'
+      if (recipeFilter === 'Sayur') return tag.toLowerCase().includes('sayur');
+      return tag.toLowerCase() === recipeFilter.toLowerCase();
+    });
+    return matchesSearch && matchesFilter;
+  });
 
   return (
     <div className="glass-panel animate-fade-in" style={{ marginTop: '24px', padding: '20px' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
-        <Utensils size={20} color="var(--primary)" />
-        <h2 style={{ fontSize: '1.2rem', margin: 0 }}>Rekomendasi Menu</h2>
+      
+      {/* Header Panel */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          {activeTab === 'masak' ? (
+            <ChefHat size={20} color="var(--success)" />
+          ) : (
+            <Utensils size={20} color="var(--primary)" />
+          )}
+          <h2 style={{ fontSize: '1.2rem', margin: 0, fontWeight: '700' }}>
+            {activeTab === 'masak' ? 'Resep Hemat Tanpa Kulkas' : 'Rekomendasi Menu'}
+          </h2>
+        </div>
       </div>
 
-      {/* Kategori Gojek Style (Grid/Scrollable) */}
-      <div style={{ 
-        display: 'grid', 
-        gridTemplateColumns: 'repeat(4, 1fr)', 
-        gap: '12px 8px', 
-        marginBottom: '24px'
+      {/* Tab Switcher */}
+      <div style={{
+        display: 'flex',
+        background: 'var(--panel-track-bg)',
+        padding: '4px',
+        borderRadius: '12px',
+        marginBottom: '20px',
+        border: '1px solid var(--surface-border)'
       }}>
-        {categories.slice(0, 8).map(cat => (
-          <button
-            key={cat.id}
-            onClick={() => setActiveCategory(cat.id)}
-            style={{
-              background: 'transparent',
-              border: 'none',
-              padding: 0,
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              gap: '6px',
-              cursor: 'pointer',
-              opacity: activeCategory === cat.id ? 1 : 0.6,
-              transform: activeCategory === cat.id ? 'scale(1.05)' : 'scale(1)',
-              transition: 'all 0.2s ease'
-            }}
-          >
-            <div style={{
-              width: '48px',
-              height: '48px',
-              borderRadius: '16px',
-              background: `${cat.color}15`,
-              color: cat.color,
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-              border: activeCategory === cat.id ? `2px solid ${cat.color}` : '2px solid transparent'
-            }}>
-              {cat.icon}
-            </div>
-            <span style={{ 
-              fontSize: '0.7rem', 
-              fontWeight: activeCategory === cat.id ? '700' : '500',
-              color: 'var(--text-primary)',
-              textAlign: 'center',
-              lineHeight: '1.1'
-            }}>
-              {cat.name}
-            </span>
-          </button>
-        ))}
+        <button
+          onClick={() => {
+            setActiveTab('masak');
+            const voiceOn = localStorage.getItem('ab_voice_narrator') === 'true';
+            if (voiceOn) speakText("Menampilkan buku resep masak sendiri tanpa kulkas.");
+          }}
+          aria-label="Tab Masak Sendiri, Menampilkan Buku Resep Kos Tanpa Kulkas"
+          style={{
+            flex: 1,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '8px',
+            padding: '10px',
+            borderRadius: '8px',
+            background: activeTab === 'masak' ? 'var(--success)' : 'transparent',
+            color: activeTab === 'masak' ? 'var(--text-on-success)' : 'var(--text-secondary)',
+            border: 'none',
+            fontWeight: '600',
+            cursor: 'pointer',
+            transition: 'all 0.2s ease',
+            fontSize: '0.85rem'
+          }}
+        >
+          <BookOpen size={16} />
+          Masak Sendiri
+        </button>
+        <button
+          onClick={() => {
+            setActiveTab('beli');
+            const voiceOn = localStorage.getItem('ab_voice_narrator') === 'true';
+            if (voiceOn) speakText("Menampilkan rekomendasi tempat beli makan terdekat.");
+          }}
+          aria-label="Tab Beli Makanan, Menampilkan Warung Makan Sekitar"
+          style={{
+            flex: 1,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '8px',
+            padding: '10px',
+            borderRadius: '8px',
+            background: activeTab === 'beli' ? 'var(--primary)' : 'transparent',
+            color: activeTab === 'beli' ? 'var(--text-on-primary)' : 'var(--text-secondary)',
+            border: 'none',
+            fontWeight: '600',
+            cursor: 'pointer',
+            transition: 'all 0.2s ease',
+            fontSize: '0.85rem'
+          }}
+        >
+          <MapPin size={16} />
+          Beli Makanan
+        </button>
       </div>
 
-      {/* List Makanan */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-        {filteredRecommendations.map((item) => (
-          <div 
-            key={item.id} 
-            className="animate-fade-in" 
-            role="button"
-            tabIndex="0"
-            aria-label={`Rekomendasi makanan: ${item.name}, Rating ${item.rating}, Lokasi ${item.location}, Harga ${item.price}. Ketuk dua kali untuk detail peta.`}
-            onClick={() => setSelectedFood(item)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                setSelectedFood(item);
-              }
-            }}
-            style={{ 
-              background: 'var(--panel-bg)',
-              padding: '16px', 
-              borderRadius: 'var(--radius-sm)',
-              borderLeft: `4px solid ${item.color}`,
+      {/* RENDER TAB: MASAK SENDIRI */}
+      {activeTab === 'masak' && (
+        <div>
+          {/* Search and Filters */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '20px' }}>
+            <div style={{
               display: 'flex',
-              flexDirection: 'column',
-              gap: '8px',
-              cursor: 'pointer',
-              transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-              boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
-            }}
-            onMouseOver={(e) => {
-              e.currentTarget.style.transform = 'translateY(-2px)';
-              e.currentTarget.style.boxShadow = '0 4px 8px rgba(0,0,0,0.1)';
-            }}
-            onMouseOut={(e) => {
-              e.currentTarget.style.transform = 'none';
-              e.currentTarget.style.boxShadow = '0 2px 4px rgba(0,0,0,0.05)';
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-              <div>
-                <h3 style={{ fontSize: '1.05rem', margin: '0 0 4px 0', fontWeight: '700' }}>{item.name}</h3>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '2px', color: '#f59e0b', fontWeight: '600' }}>
-                    <Star size={12} fill="#f59e0b" /> {item.rating}
-                  </span>
-                  <span>•</span>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
-                    <MapPin size={12} /> {item.location}
-                  </span>
-                </div>
-              </div>
+              alignItems: 'center',
+              background: 'var(--input-bg)',
+              borderRadius: '12px',
+              padding: '8px 12px',
+              border: '1px solid var(--surface-border)'
+            }}>
+              <Search size={16} color="var(--text-secondary)" style={{ marginRight: '8px' }} />
+              <input
+                type="text"
+                placeholder="Cari bahan (telur, tahu, tempe, kol...)"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  color: 'var(--text-primary)',
+                  fontSize: '0.85rem',
+                  width: '100%',
+                  outline: 'none'
+                }}
+              />
+              {searchQuery && (
+                <button 
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Bersihkan pencarian"
+                  style={{ background: 'transparent', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer', padding: '2px' }}
+                >
+                  <X size={14} />
+                </button>
+              )}
             </div>
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '4px' }}>
-              <span style={{ fontWeight: '600', color: 'var(--text-primary)' }}>{item.price}</span>
+            
+            {/* Filter Pills */}
+            <div style={{
+              display: 'flex',
+              gap: '6px',
+              overflowX: 'auto',
+              paddingBottom: '4px',
+              scrollbarWidth: 'none',
+              msOverflowStyle: 'none'
+            }}>
+              {['Semua', 'Telur', 'Tahu', 'Tempe', 'Sayur'].map(pill => (
+                <button
+                  key={pill}
+                  onClick={() => {
+                    setRecipeFilter(pill);
+                    const voiceOn = localStorage.getItem('ab_voice_narrator') === 'true';
+                    if (voiceOn) speakText(`Menyaring resep dengan kategori ${pill}.`);
+                  }}
+                  style={{
+                    padding: '6px 12px',
+                    borderRadius: '20px',
+                    fontSize: '0.75rem',
+                    fontWeight: '600',
+                    border: '1px solid',
+                    borderColor: recipeFilter === pill ? 'var(--success)' : 'var(--surface-border)',
+                    background: recipeFilter === pill ? (localStorage.getItem('ab_theme') === 'high-contrast' ? '#ffffff' : 'rgba(16, 185, 129, 0.15)') : 'var(--panel-item-bg)',
+                    color: recipeFilter === pill ? (localStorage.getItem('ab_theme') === 'high-contrast' ? '#000000' : 'var(--success)') : 'var(--text-secondary)',
+                    cursor: 'pointer',
+                    whiteSpace: 'nowrap',
+                    transition: 'all 0.2s ease'
+                  }}
+                >
+                  {pill === 'Telur' && '🍳 '}
+                  {pill === 'Tahu' && '◽ '}
+                  {pill === 'Tempe' && '🪵 '}
+                  {pill === 'Sayur' && '🥬 '}
+                  {pill === 'Sayur' ? 'Sayuran' : pill}
+                </button>
+              ))}
             </div>
           </div>
-        ))}
-      </div>
 
-      {/* Modal Detail Peta */}
+          {/* List Resep */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            {filteredRecipes.length === 0 ? (
+              <div style={{ textAlign: 'center', padding: '30px 10px', color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
+                Tidak ada resep ditemukan. Silakan masukkan kata kunci pencarian yang lain.
+              </div>
+            ) : (
+              filteredRecipes.map((recipe) => (
+                <div 
+                  key={recipe.id} 
+                  className="animate-fade-in" 
+                  role="button"
+                  tabIndex="0"
+                  aria-label={`Resep ${recipe.name}, Porsi ${recipe.servings}, estimasi biaya ${recipe.cost}, waktu masak ${recipe.time}. Tekan enter atau spasi untuk detail langkah memasak.`}
+                  onClick={() => {
+                    setSelectedRecipe(recipe);
+                    const voiceOn = localStorage.getItem('ab_voice_narrator') === 'true';
+                    if (voiceOn) speakText(`Membuka resep ${recipe.name}.`);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelectedRecipe(recipe);
+                      const voiceOn = localStorage.getItem('ab_voice_narrator') === 'true';
+                      if (voiceOn) speakText(`Membuka resep ${recipe.name}.`);
+                    }
+                  }}
+                  style={{ 
+                    background: 'var(--panel-bg)',
+                    padding: '16px', 
+                    borderRadius: 'var(--radius-sm)',
+                    borderLeft: '4px solid var(--success)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '8px',
+                    cursor: 'pointer',
+                    transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+                    boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
+                  }}
+                  onMouseOver={(e) => {
+                    e.currentTarget.style.transform = 'translateY(-2px)';
+                    e.currentTarget.style.boxShadow = '0 4px 8px rgba(0,0,0,0.1)';
+                  }}
+                  onMouseOut={(e) => {
+                    e.currentTarget.style.transform = 'none';
+                    e.currentTarget.style.boxShadow = '0 2px 4px rgba(0,0,0,0.05)';
+                  }}
+                >
+                  <div>
+                    <h3 style={{ fontSize: '1.05rem', margin: '0 0 4px 0', fontWeight: '700', color: 'var(--text-primary)' }}>{recipe.name}</h3>
+                    <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: '1.4' }}>{recipe.desc}</p>
+                  </div>
+
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '4px' }}>
+                    <span style={{ 
+                      fontSize: '0.7rem', 
+                      background: 'var(--panel-track-bg)', 
+                      padding: '3px 8px', 
+                      borderRadius: '12px',
+                      color: 'var(--text-primary)',
+                      fontWeight: '500',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '4px'
+                    }}>
+                      <Coins size={12} /> {recipe.cost}
+                    </span>
+                    <span style={{ 
+                      fontSize: '0.7rem', 
+                      background: 'var(--panel-track-bg)', 
+                      padding: '3px 8px', 
+                      borderRadius: '12px',
+                      color: 'var(--text-primary)',
+                      fontWeight: '500',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '4px'
+                    }}>
+                      <Clock size={12} /> {recipe.time}
+                    </span>
+                    <span style={{ 
+                      fontSize: '0.7rem', 
+                      background: 'rgba(16, 185, 129, 0.1)', 
+                      padding: '3px 8px', 
+                      borderRadius: '12px',
+                      color: 'var(--success)',
+                      fontWeight: '600'
+                    }}>
+                      🌿 Suhu Ruang
+                    </span>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* RENDER TAB: BELI MAKANAN (PRE-EXISTING LOCAL VENDORS) */}
+      {activeTab === 'beli' && (
+        <div>
+          {/* Kategori Gojek Style (Grid/Scrollable) */}
+          <div style={{ 
+            display: 'grid', 
+            gridTemplateColumns: 'repeat(4, 1fr)', 
+            gap: '12px 8px', 
+            marginBottom: '24px'
+          }}>
+            {categories.slice(0, 8).map(cat => (
+              <button
+                key={cat.id}
+                onClick={() => {
+                  setActiveCategory(cat.id);
+                  const voiceOn = localStorage.getItem('ab_voice_narrator') === 'true';
+                  if (voiceOn) speakText(`Kategori warung ${cat.name} dipilih.`);
+                }}
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  padding: 0,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  gap: '6px',
+                  cursor: 'pointer',
+                  opacity: activeCategory === cat.id ? 1 : 0.6,
+                  transform: activeCategory === cat.id ? 'scale(1.05)' : 'scale(1)',
+                  transition: 'all 0.2s ease'
+                }}
+              >
+                <div style={{
+                  width: '48px',
+                  height: '48px',
+                  borderRadius: '16px',
+                  background: `${cat.color}15`,
+                  color: cat.color,
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  border: activeCategory === cat.id ? `2px solid ${cat.color}` : '2px solid transparent'
+                }}>
+                  {cat.icon}
+                </div>
+                <span style={{ 
+                  fontSize: '0.7rem', 
+                  fontWeight: activeCategory === cat.id ? '700' : '500',
+                  color: 'var(--text-primary)',
+                  textAlign: 'center',
+                  lineHeight: '1.1'
+                }}>
+                  {cat.name}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          {/* List Makanan */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            {filteredRecommendations.map((item) => (
+              <div 
+                key={item.id} 
+                className="animate-fade-in" 
+                role="button"
+                tabIndex="0"
+                aria-label={`Rekomendasi makanan: ${item.name}, Rating ${item.rating}, Lokasi ${item.location}, Harga ${item.price}. Ketuk dua kali untuk detail peta.`}
+                onClick={() => {
+                  setSelectedFood(item);
+                  const voiceOn = localStorage.getItem('ab_voice_narrator') === 'true';
+                  if (voiceOn) speakText(`Membuka peta lokasi ${item.name}.`);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedFood(item);
+                    const voiceOn = localStorage.getItem('ab_voice_narrator') === 'true';
+                    if (voiceOn) speakText(`Membuka peta lokasi ${item.name}.`);
+                  }
+                }}
+                style={{ 
+                  background: 'var(--panel-bg)',
+                  padding: '16px', 
+                  borderRadius: 'var(--radius-sm)',
+                  borderLeft: `4px solid ${item.color}`,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '8px',
+                  cursor: 'pointer',
+                  transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+                  boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
+                }}
+                onMouseOver={(e) => {
+                  e.currentTarget.style.transform = 'translateY(-2px)';
+                  e.currentTarget.style.boxShadow = '0 4px 8px rgba(0,0,0,0.1)';
+                }}
+                onMouseOut={(e) => {
+                  e.currentTarget.style.transform = 'none';
+                  e.currentTarget.style.boxShadow = '0 2px 4px rgba(0,0,0,0.05)';
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                  <div>
+                    <h3 style={{ fontSize: '1.05rem', margin: '0 0 4px 0', fontWeight: '700', color: 'var(--text-primary)' }}>{item.name}</h3>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+                      <span style={{ display: 'flex', alignItems: 'center', gap: '2px', color: '#f59e0b', fontWeight: '600' }}>
+                        <Star size={12} fill="#f59e0b" /> {item.rating}
+                      </span>
+                      <span>•</span>
+                      <span style={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
+                        <MapPin size={12} /> {item.location}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '4px' }}>
+                  <span style={{ fontWeight: '600', color: 'var(--text-primary)' }}>{item.price}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Modal Detail Peta (Buy Food) */}
       {selectedFood && createPortal(
         <div 
           className="animate-fade-in"
@@ -534,6 +1001,233 @@ export default function FoodRecommendations() {
         </div>,
         document.body
       )}
+
+      {/* Modal Detail Resep (Cook Yourself) */}
+      {selectedRecipe && createPortal(
+        <div 
+          className="animate-fade-in"
+          style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            width: '100vw',
+            height: '100vh',
+            background: 'rgba(0,0,0,0.6)',
+            backdropFilter: 'blur(8px)',
+            WebkitBackdropFilter: 'blur(8px)',
+            zIndex: 9999,
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            padding: '20px'
+          }}
+          onClick={() => {
+            setSelectedRecipe(null);
+            const voiceOn = localStorage.getItem('ab_voice_narrator') === 'true';
+            if (voiceOn) speakText("Menutup resep.");
+          }}
+        >
+          <div 
+            style={{
+              background: 'var(--surface-color)',
+              backdropFilter: 'blur(20px)',
+              width: '100%',
+              maxWidth: '460px',
+              maxHeight: '85vh',
+              borderRadius: '24px',
+              border: '1px solid var(--surface-border)',
+              overflowY: 'auto',
+              boxShadow: '0 25px 50px -12px rgba(0,0,0,0.5)',
+              display: 'flex',
+              flexDirection: 'column',
+              position: 'relative'
+            }}
+            onClick={e => e.stopPropagation()}
+          >
+            {/* Modal Header */}
+            <div style={{ 
+              padding: '16px 20px', 
+              borderBottom: '1px solid var(--surface-border)',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              position: 'sticky',
+              top: 0,
+              background: 'var(--surface-color)',
+              backdropFilter: 'blur(10px)',
+              zIndex: 10
+            }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <ChefHat size={20} color="var(--success)" />
+                <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--text-primary)', fontWeight: '700' }}>
+                  Panduan Masak Sederhana
+                </h3>
+              </div>
+              <button 
+                onClick={() => {
+                  setSelectedRecipe(null);
+                  const voiceOn = localStorage.getItem('ab_voice_narrator') === 'true';
+                  if (voiceOn) speakText("Menutup resep.");
+                }}
+                aria-label="Tutup Detail Resep"
+                style={{ 
+                  background: 'var(--panel-track-bg)', 
+                  border: 'none', 
+                  cursor: 'pointer', 
+                  color: 'var(--text-primary)',
+                  width: '32px',
+                  height: '32px',
+                  borderRadius: '50%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center'
+                }}
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+              <div>
+                <h2 style={{ margin: '0 0 6px 0', fontSize: '1.25rem', fontWeight: '700', color: 'var(--text-primary)' }}>
+                  {selectedRecipe.name}
+                </h2>
+                <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: '1.4' }}>
+                  {selectedRecipe.desc}
+                </p>
+              </div>
+
+              {/* Quick Info Grid */}
+              <div style={{ 
+                display: 'grid', 
+                gridTemplateColumns: 'repeat(3, 1fr)', 
+                gap: '8px',
+                background: 'var(--panel-track-bg)',
+                padding: '12px',
+                borderRadius: '12px',
+                textAlign: 'center'
+              }}>
+                <div>
+                  <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>Estimasi Biaya</div>
+                  <div style={{ fontSize: '0.85rem', fontWeight: '700', color: 'var(--success)', marginTop: '2px' }}>{selectedRecipe.cost.split(' ')[1] || 'Hemat'}</div>
+                </div>
+                <div>
+                  <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>Waktu Masak</div>
+                  <div style={{ fontSize: '0.85rem', fontWeight: '700', color: 'var(--text-primary)', marginTop: '2px' }}>{selectedRecipe.time}</div>
+                </div>
+                <div>
+                  <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>Porsi</div>
+                  <div style={{ fontSize: '0.85rem', fontWeight: '700', color: 'var(--text-primary)', marginTop: '2px' }}>{selectedRecipe.servings}</div>
+                </div>
+              </div>
+
+              {/* Refrigerator-Free Info Block */}
+              <div style={{ 
+                background: 'rgba(16, 185, 129, 0.08)',
+                border: '1px solid rgba(16, 185, 129, 0.2)',
+                borderRadius: '16px',
+                padding: '14px',
+                display: 'flex',
+                gap: '10px'
+              }}>
+                <div style={{ color: 'var(--success)', marginTop: '2px' }}>
+                  <Info size={18} />
+                </div>
+                <div>
+                  <h4 style={{ fontSize: '0.85rem', fontWeight: '700', color: 'var(--success)', margin: '0 0 4px 0' }}>
+                    Tips Tanpa Kulkas
+                  </h4>
+                  <p style={{ fontSize: '0.8rem', color: 'var(--text-primary)', lineHeight: '1.45' }}>
+                    {selectedRecipe.fridgeFreeTips}
+                  </p>
+                </div>
+              </div>
+
+              {/* Ingredients Section */}
+              <div>
+                <h4 style={{ fontSize: '0.9rem', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <span style={{ width: '4px', height: '14px', background: 'var(--success)', borderRadius: '2px' }}></span>
+                  Bahan-Bahan:
+                </h4>
+                <ul style={{ 
+                  margin: 0,
+                  paddingLeft: '20px', 
+                  display: 'flex', 
+                  flexDirection: 'column', 
+                  gap: '6px', 
+                  fontSize: '0.85rem', 
+                  color: 'var(--text-primary)', 
+                  lineHeight: '1.4' 
+                }}>
+                  {selectedRecipe.ingredients.map((ing, index) => (
+                    <li key={index}>{ing}</li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Steps Section */}
+              <div>
+                <h4 style={{ fontSize: '0.9rem', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <span style={{ width: '4px', height: '14px', background: 'var(--success)', borderRadius: '2px' }}></span>
+                  Langkah Memasak:
+                </h4>
+                <ol style={{ 
+                  margin: 0,
+                  paddingLeft: '20px', 
+                  display: 'flex', 
+                  flexDirection: 'column', 
+                  gap: '12px', 
+                  fontSize: '0.85rem', 
+                  color: 'var(--text-primary)', 
+                  lineHeight: '1.45' 
+                }}>
+                  {selectedRecipe.steps.map((step, index) => (
+                    <li key={index} style={{ paddingLeft: '4px' }}>
+                      <span style={{ fontWeight: '500' }}>{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+            
+            {/* Modal Footer */}
+            <div style={{ padding: '0 20px 20px 20px' }}>
+              <button 
+                onClick={() => {
+                  setSelectedRecipe(null);
+                  const voiceOn = localStorage.getItem('ab_voice_narrator') === 'true';
+                  if (voiceOn) speakText("Kembali ke daftar resep.");
+                }}
+                style={{
+                  width: '100%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  background: 'var(--success)',
+                  color: 'var(--text-on-success)',
+                  border: 'none',
+                  padding: '12px',
+                  borderRadius: '12px',
+                  fontWeight: '600',
+                  fontSize: '0.95rem',
+                  cursor: 'pointer',
+                  transition: 'background 0.2s ease, transform 0.1s ease',
+                  boxShadow: '0 4px 12px rgba(16, 185, 129, 0.2)'
+                }}
+                onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.01)'}
+                onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1)'}
+                onMouseDown={(e) => e.currentTarget.style.transform = 'scale(0.99)'}
+                onMouseUp={(e) => e.currentTarget.style.transform = 'scale(1.01)'}
+              >
+                Selesai & Tutup
+              </button>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
+
     </div>
   );
 }
