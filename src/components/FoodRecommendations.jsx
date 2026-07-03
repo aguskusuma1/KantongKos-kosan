@@ -61,7 +61,7 @@ const recipes = [
       'Tumis bawang putih, bawang merah, dan cabai merah dengan sedikit minyak hingga harum.',
       'Masukkan kangkung dan tempe goreng, aduk cepat.',
       'Tambahkan saus tiram, garam, gula, dan tuangkan air sedikit.',
-      'Masak dengan api besar selama 2-3 menit saja agar kangkung tetap renyah dan berwarna hijau segar. Angkat segera.'
+      'Masak dengan api besar selama 2-3 menit saja agar kangkung tetap renyah and berwarna hijau segar. Angkat segera.'
     ],
     fridgeFreeTips: 'Kangkung cepat layu. Bungkus batang kangkung dengan tisu basah atau kertas koran lembap, simpan di tempat sejuk terlindung dari matahari langsung, dan masak maksimal 24 jam setelah dibeli.'
   },
@@ -184,6 +184,45 @@ export default function FoodRecommendations() {
   const [selectedRecipe, setSelectedRecipe] = useState(null);
   const [recipeFilter, setRecipeFilter] = useState('Semua');
   const [searchQuery, setSearchQuery] = useState('');
+
+  // Read current theme for styling
+  const currentTheme = localStorage.getItem('ab_theme') || 'dark';
+
+  // Solid background colors for modals (ensuring high readability in light mode)
+  const modalBg = currentTheme === 'light' 
+    ? '#ffffff' 
+    : currentTheme === 'high-contrast' 
+      ? '#000000' 
+      : '#1e293b'; // Solid dark slate-800 for dark mode
+      
+  const modalBorder = currentTheme === 'high-contrast'
+    ? '2px solid #ffffff'
+    : '1px solid var(--surface-border)';
+
+  // Refrigerator-Free Info Block colors for maximum readability
+  const infoBoxBg = currentTheme === 'light' 
+    ? '#e6f4ea' // Solid light green for light mode
+    : currentTheme === 'high-contrast' 
+      ? '#000000' 
+      : 'rgba(16, 185, 129, 0.08)';
+      
+  const infoBoxBorder = currentTheme === 'light'
+    ? '1px solid #137333'
+    : currentTheme === 'high-contrast'
+      ? '2px solid #ffff00'
+      : '1px solid rgba(16, 185, 129, 0.2)';
+      
+  const infoBoxTextColor = currentTheme === 'light'
+    ? '#137333' // Dark green text for high readability
+    : currentTheme === 'high-contrast'
+      ? '#ffff00'
+      : 'var(--text-primary)';
+      
+  const infoBoxTitleColor = currentTheme === 'light'
+    ? '#0f5132'
+    : currentTheme === 'high-contrast'
+      ? '#ffffff'
+      : 'var(--success)';
 
   // Gojek-style categories for buying food
   const categories = [
@@ -890,11 +929,11 @@ export default function FoodRecommendations() {
         >
           <div 
             style={{
-              background: 'var(--panel-bg)',
+              background: modalBg,
               width: '100%',
               maxWidth: '400px',
               borderRadius: '24px',
-              border: '1px solid var(--surface-border)',
+              border: modalBorder,
               overflow: 'hidden',
               boxShadow: '0 25px 50px -12px rgba(0,0,0,0.5)',
               display: 'flex',
@@ -1029,13 +1068,12 @@ export default function FoodRecommendations() {
         >
           <div 
             style={{
-              background: 'var(--surface-color)',
-              backdropFilter: 'blur(20px)',
+              background: modalBg,
               width: '100%',
               maxWidth: '460px',
               maxHeight: '85vh',
               borderRadius: '24px',
-              border: '1px solid var(--surface-border)',
+              border: modalBorder,
               overflowY: 'auto',
               boxShadow: '0 25px 50px -12px rgba(0,0,0,0.5)',
               display: 'flex',
@@ -1053,8 +1091,7 @@ export default function FoodRecommendations() {
               alignItems: 'center',
               position: 'sticky',
               top: 0,
-              background: 'var(--surface-color)',
-              backdropFilter: 'blur(10px)',
+              background: modalBg,
               zIndex: 10
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -1124,21 +1161,21 @@ export default function FoodRecommendations() {
 
               {/* Refrigerator-Free Info Block */}
               <div style={{ 
-                background: 'rgba(16, 185, 129, 0.08)',
-                border: '1px solid rgba(16, 185, 129, 0.2)',
+                background: infoBoxBg,
+                border: infoBoxBorder,
                 borderRadius: '16px',
                 padding: '14px',
                 display: 'flex',
                 gap: '10px'
               }}>
-                <div style={{ color: 'var(--success)', marginTop: '2px' }}>
+                <div style={{ color: infoBoxTitleColor, marginTop: '2px' }}>
                   <Info size={18} />
                 </div>
                 <div>
-                  <h4 style={{ fontSize: '0.85rem', fontWeight: '700', color: 'var(--success)', margin: '0 0 4px 0' }}>
+                  <h4 style={{ fontSize: '0.85rem', fontWeight: '700', color: infoBoxTitleColor, margin: '0 0 4px 0' }}>
                     Tips Tanpa Kulkas
                   </h4>
-                  <p style={{ fontSize: '0.8rem', color: 'var(--text-primary)', lineHeight: '1.45' }}>
+                  <p style={{ fontSize: '0.8rem', color: infoBoxTextColor, lineHeight: '1.45' }}>
                     {selectedRecipe.fridgeFreeTips}
                   </p>
                 </div>
