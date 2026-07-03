@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import { speakText } from '../lib/tts';
 
-// Static Recipes Data - Room temp friendly, budget, easy ingredients (14 Recipes)
+// Static Recipes Data - Room temp friendly, budget, easy ingredients (20 Recipes)
 const recipes = [
   {
     id: 1,
@@ -303,7 +303,7 @@ const recipes = [
     ],
     steps: [
       'Hancurkan tahu putih menggunakan garpu dalam mangkuk hingga berbutir kasar (jangan terlalu halus).',
-      'Kocok telur bersama sedikit garam dan merica bubuk.',
+      'Kocok telur bersama sedikit garam and merica bubuk.',
       'Panaskan minyak, tumis bawang putih dan bawang merah sampai harum kecokelatan.',
       'Masukkan tahu bejek. Aduk sampai kandungan air tahu menyusut.',
       'Tuangkan kocokan telur secara merata di atas tahu, masukkan daun bawang, lalu aduk orak-arik hingga telur matang menyatu dengan tahu. Sajikan.'
@@ -387,6 +387,156 @@ const recipes = [
       'Tambahkan garam dan gula, masak dengan api kecil selama 10 menit agar bumbu meresap. Angkat.'
     ],
     fridgeFreeTips: 'Krimer bubuk kemasan dan bumbu gulai instan kering sangat awet ditaruh di rak kamar kos. Tahu tempe digoreng dulu agar tahan seharian tanpa asam.'
+  },
+  {
+    id: 15,
+    name: 'Perkedel Tahu Kupas Telur',
+    cost: 'Rp 5.000 - Rp 7.000',
+    servings: '2 Porsi',
+    tags: ['Telur', 'Tahu'],
+    time: '15 Menit',
+    desc: 'Tahu putih gurih halus dibumbui bawang daun, dibalut telur kocok lalu digoreng garing kuning emas.',
+    ingredients: [
+      '4 buah tahu putih sedang',
+      '1 butir telur ayam (untuk celupan)',
+      '1 batang daun bawang (iris halus)',
+      '2 sdm tepung terigu',
+      '2 siung bawang putih & 2 siung bawang merah (haluskan)',
+      '1/2 sdt garam & 1/2 sdt kaldu bubuk',
+      'Minyak goreng secukupnya'
+    ],
+    steps: [
+      'Hancurkan tahu putih hingga halus dalam wadah. Peras airnya sedikit jika terlalu basah.',
+      'Campurkan tahu dengan bawang putih, bawang merah, tepung terigu, daun bawang, garam, dan kaldu bubuk. Aduk rata.',
+      'Bentuk adonan tahu menjadi bulatan pipih.',
+      'Kocok telur terpisah dengan sejumput garam.',
+      'Celupkan adonan tahu ke kocokan telur, goreng dalam minyak panas api sedang hingga matang kuning kecokelatan. Tiriskan.'
+    ],
+    fridgeFreeTips: 'Tahu putih sisa diawetkan di wadah berisi air dingin bersih di suhu kos. Telur mentah aman disimpan kering di udara terbuka.'
+  },
+  {
+    id: 16,
+    name: 'Terong Goreng Sambal Terasi',
+    cost: 'Rp 5.000 - Rp 7.000',
+    servings: '2 Porsi',
+    tags: ['Sayur'],
+    time: '15 Menit',
+    desc: 'Terong ungu digoreng layu disiram sambal terasi matang manis pedas harum terasi bakar.',
+    ingredients: [
+      '2 buah terong ungu sedang (potong dadu atau belah dua memanjang)',
+      '5 buah cabai merah keriting & 5 buah cabai rawit pedas',
+      '3 siung bawang merah & 1 siung bawang putih',
+      '1 sachet kecil terasi (bakar atau goreng dahulu)',
+      '1 buah tomat sedang',
+      '1 sdt gula merah sisir & 1/2 sdt garam',
+      'Minyak goreng secukupnya'
+    ],
+    steps: [
+      'Goreng potongan terong dalam minyak panas sampai layu empuk dan kecokelatan. Angkat, tata di piring.',
+      'Goreng cabai merah, cabai rawit, bawang putih, bawang merah, dan tomat hingga matang. Angkat.',
+      'Ulek bahan sambal goreng bersama terasi bakar, gula merah, dan garam hingga halus.',
+      'Tumis sambal dengan sisa minyak panas selama 1-2 menit hingga wangi matang optimal.',
+      'Siram sambal terasi hangat di atas terong goreng. Siap disajikan.'
+    ],
+    fridgeFreeTips: 'Terong ungu mentah bertekstur tebal and sangat awet disimpan di suhu ruang terbuka selama 4-6 hari tanpa membusuk. Bumbu sambal kering disimpan terbuka.'
+  },
+  {
+    id: 17,
+    name: 'Kering Tempe Manis Awet',
+    cost: 'Rp 7.000 - Rp 9.000',
+    servings: '3-4 Porsi',
+    tags: ['Tempe'],
+    time: '20 Menit',
+    desc: 'Tempe korek api garing diselimuti bumbu karamel pedas manis kecap. Sangat awet disimpan berhari-hari.',
+    ingredients: [
+      '1 papan tempe besar (potong korek api tipis)',
+      '3 siung bawang merah & 2 siung bawang putih (iris tipis)',
+      '3 buah cabai merah keriting (iris serong tipis)',
+      '2 lembar daun salam & 1 ruas lengkuas (memarkan)',
+      '4 sdm kecap manis & 1 sdt gula merah',
+      '1 sdm air asam jawa (opsional)',
+      '1/2 sdt garam & 2 sdm air',
+      'Minyak goreng secukupnya'
+    ],
+    steps: [
+      'Goreng tempe korek api dalam minyak panas banyak hingga benar-benar kering garing merata, tiriskan sampai dingin.',
+      'Tumis bawang merah, bawang putih, cabai merah, daun salam, dan lengkuas sampai wangi layu.',
+      'Masukkan kecap manis, air asam jawa, gula merah, garam, dan air. Aduk terus hingga berbusa kental berkaramel.',
+      'Matikan api kompor. Masukkan tempe goreng kering, aduk cepat hingga terbalur rata bumbu.',
+      'Dinginkan kering tempe sebelum dimasukkan wadah toples rapat.'
+    ],
+    fridgeFreeTips: 'Kering tempe minim air adalah menu andalan kos paling awet. Tahan disimpan di toples rapat kering suhu ruang selama 1-2 minggu.'
+  },
+  {
+    id: 18,
+    name: 'Sayur Bening Oyong Telur Berserabut',
+    cost: 'Rp 6.000 - Rp 8.000',
+    servings: '2 Porsi',
+    tags: ['Telur', 'Sayur'],
+    time: '12 Menit',
+    desc: 'Sup bening sayur oyong (gambas) segar dipadu kocokan telur berserabut gurih yang memanjakan lidah.',
+    ingredients: [
+      '1 buah oyong / gambas (kupas kulit geriginya, potong bulat)',
+      '1 butir telur ayam (kocok lepas)',
+      '2 siung bawang putih & 2 siung bawang merah (iris tipis)',
+      '1/2 sdt garam, 1/2 sdt gula pasir, 1/4 sdt merica bubuk',
+      '400 ml air'
+    ],
+    steps: [
+      'Didihkan air di panci, rebus irisan bawang putih dan bawang merah sampai wangi.',
+      'Masukkan potongan oyong. Rebus 2-3 menit hingga oyong empuk.',
+      'Tambahkan garam, gula pasir, dan merica bubuk. Aduk rata.',
+      'Tuangkan telur kocok perlahan ke panci mendidih sambil diaduk memutar cepat agar terbentuk serabut telur.',
+      'Biarkan mendidih kembali 1 menit agar telur matang, angkat, lalu hidangkan.'
+    ],
+    fridgeFreeTips: 'Oyong mentah berkulit keras and awet disimpan kering di suhu ruang kamar kos selama 3 hari. Telur ayam awet 2 minggu.'
+  },
+  {
+    id: 19,
+    name: 'Tahu Kecap Wangi Kemangi',
+    cost: 'Rp 6.000 - Rp 8.000',
+    servings: '2 Porsi',
+    tags: ['Tahu', 'Sayur'],
+    time: '15 Menit',
+    desc: 'Tahu putih dimasak bumbu kecap manis pekat disempurnakan taburan daun kemangi segar wangi aromatik.',
+    ingredients: [
+      '5 buah tahu putih kecil (belah dua, goreng setengah matang)',
+      '1 ikat daun kemangi (petik daunnya)',
+      '3 siung bawang merah & 2 siung bawang putih (iris tipis)',
+      '3 buah cabai merah keriting (iris serong)',
+      '3 sdm kecap manis & 50 ml air',
+      'Secukupnya garam, gula pasir, kaldu bubuk, minyak goreng'
+    ],
+    steps: [
+      'Tumis bawang merah, bawang putih, dan cabai merah keriting sampai harum layu.',
+      'Masukkan tahu goreng setengah matang. Tambahkan air, kecap manis, garam, gula, dan kaldu bubuk. Aduk rata pelan.',
+      'Biarkan kuah mendidih menyusut meresap ke tahu.',
+      'Masukkan daun kemangi segar, aduk rata cepat 1 menit hingga daun kemangi layu mengeluarkan aromanya. Matikan api kompor, sajikan.'
+    ],
+    fridgeFreeTips: 'Kemangi awet dengan merendam ujung tangkainya di gelas berisi sedikit air layaknya vas bunga. Tahu direndam air dingin bersih yang selalu diganti.'
+  },
+  {
+    id: 20,
+    name: 'Tumis Tempe Cabe Hijau Besar',
+    cost: 'Rp 6.000 - Rp 8.000',
+    servings: '2 Porsi',
+    tags: ['Tempe'],
+    time: '15 Menit',
+    desc: 'Dadu tempe gurih ditumis garing bersama irisan cabai hijau besar yang tidak terlalu pedas dan kecap manis.',
+    ingredients: [
+      '1/2 papan tempe (potong dadu kecil)',
+      '3 buah cabai hijau besar (iris serong)',
+      '3 siung bawang merah & 2 siung bawang putih (iris tipis)',
+      '2 sdm kecap manis & 1 sdm saus tiram',
+      'Secukupnya garam, gula pasir, air (50 ml), minyak goreng'
+    ],
+    steps: [
+      'Goreng dadu tempe hingga kekuningan setengah garing, tiriskan.',
+      'Tumis bawang merah, bawang putih, dan irisan cabai hijau besar sampai harum layu.',
+      'Masukkan tempe goreng, tuangkan air, masukkan kecap manis, saus tiram, garam, dan gula. Aduk merata.',
+      'Masak sampai air menyusut habis mengering meresap ke dalam tempe. Angkat.'
+    ],
+    fridgeFreeTips: 'Cabai hijau besar berkulit tebal and awet disimpan di suhu ruang terbuka kering hingga 5 hari. Tempe mentah tahan di suhu ruang sejuk selama 1-2 hari.'
   }
 ];
 
