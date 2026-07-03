@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import { speakText } from '../lib/tts';
 
-// Static Recipes Data - Room temp friendly, budget, easy ingredients
+// Static Recipes Data - Room temp friendly, budget, easy ingredients (14 Recipes)
 const recipes = [
   {
     id: 1,
@@ -61,7 +61,7 @@ const recipes = [
       'Tumis bawang putih, bawang merah, dan cabai merah dengan sedikit minyak hingga harum.',
       'Masukkan kangkung dan tempe goreng, aduk cepat.',
       'Tambahkan saus tiram, garam, gula, dan tuangkan air sedikit.',
-      'Masak dengan api besar selama 2-3 menit saja agar kangkung tetap renyah and berwarna hijau segar. Angkat segera.'
+      'Masak dengan api besar selama 2-3 menit saja agar kangkung tetap renyah dan berwarna hijau segar. Angkat segera.'
     ],
     fridgeFreeTips: 'Kangkung cepat layu. Bungkus batang kangkung dengan tisu basah atau kertas koran lembap, simpan di tempat sejuk terlindung dari matahari langsung, dan masak maksimal 24 jam setelah dibeli.'
   },
@@ -172,6 +172,221 @@ const recipes = [
       'Masak sebentar saja (sekitar 1-2 menit setelah mendidih kembali) agar bayam tetap hijau segar dan nutrisinya optimal. Angkat.'
     ],
     fridgeFreeTips: 'Sayur bayam yang sudah matang tidak boleh dikonsumsi atau dihangatkan kembali setelah lewat dari 5 jam karena kandungan zat kimianya dapat bereaksi dengan udara. Masak secukupnya untuk sekali makan. Simpan bayam mentah terbungkus kertas kering.'
+  },
+  {
+    id: 7,
+    name: 'Tempe Mendoan Gurih Sederhana',
+    cost: 'Rp 5.000 - Rp 7.000',
+    servings: '2-3 Porsi',
+    tags: ['Tempe'],
+    time: '15 Menit',
+    desc: 'Tempe goreng tepung khas Banyumas wangi daun bawang, renyah di luar dan lembut di dalam.',
+    ingredients: [
+      '1 papan tempe (iris tipis lebar)',
+      '100 gram tepung terigu',
+      '2 sdm tepung beras (agar renyah)',
+      '1 batang daun bawang (iris halus)',
+      '150 ml air dingin',
+      '2 siung bawang putih (haluskan)',
+      '1 sdt ketumbar bubuk',
+      '1/2 sdt kunyit bubuk',
+      'Secukupnya garam, lada bubuk, kaldu bubuk',
+      'Minyak untuk menggoreng'
+    ],
+    steps: [
+      'Campurkan tepung terigu, tepung beras, daun bawang, dan bumbu halus dalam wadah.',
+      'Tuangkan air dingin sedikit demi sedikit sambil diaduk hingga menjadi adonan kental merata.',
+      'Celupkan lembaran tempe tipis ke dalam adonan tepung hingga rata.',
+      'Goreng tempe dalam minyak panas dengan api sedang sebentar saja hingga tepung matang kekuningan (tidak sampai garing kering).',
+      'Angkat, tiriskan, dan sajikan selagi hangat.'
+    ],
+    fridgeFreeTips: 'Tempe dan daun bawang awet disimpan di suhu ruang selama 1-2 hari. Tepung terigu dan bumbu kering sangat awet berbulan-bulan di wadah rapat kering.'
+  },
+  {
+    id: 8,
+    name: 'Tahu Goreng Bumbu Balado',
+    cost: 'Rp 6.000 - Rp 8.000',
+    servings: '2 Porsi',
+    tags: ['Tahu'],
+    time: '20 Menit',
+    desc: 'Tahu putih goreng diselimuti sambal balado merah manis gurih pedas yang membangkitkan selera.',
+    ingredients: [
+      '5 buah tahu putih (potong dadu sedang)',
+      '5 buah cabai merah keriting (haluskan)',
+      '3 buah cabai rawit merah (haluskan, opsional)',
+      '4 siung bawang merah (haluskan)',
+      '2 siung bawang putih (haluskan)',
+      '1 buah tomat kecil (haluskan)',
+      '1 sdt gula pasir & 1/2 sdt garam',
+      'Secukupnya kaldu bubuk & minyak goreng'
+    ],
+    steps: [
+      'Goreng tahu putih sampai berkulit kekuningan. Angkat, tiriskan.',
+      'Panaskan sedikit minyak, tumis bumbu halus (cabai, duo bawang, tomat) dengan api sedang-kecil hingga matang dan harum.',
+      'Tambahkan garam, gula, dan kaldu bubuk. Aduk rata, koreksi rasa.',
+      'Masukkan tahu goreng, aduk cepat hingga seluruh bumbu balado merata menyelimuti tahu.',
+      'Angkat dan sajikan.'
+    ],
+    fridgeFreeTips: 'Tahu sisa direndam dalam mangkuk air dingin yang diganti setiap pagi dan sore agar tidak menjadi asam. Bumbu cabai, tomat, dan bawang awet 3-5 hari di suhu ruang sejuk.'
+  },
+  {
+    id: 9,
+    name: 'Telur Ceplok Bumbu Kecap Pedas',
+    cost: 'Rp 5.000 - Rp 7.000',
+    servings: '2 Porsi',
+    tags: ['Telur'],
+    time: '10 Menit',
+    desc: 'Telur ceplok mata sapi sederhana yang dimasak dengan kuah kecap manis gurih bertabur irisan cabai rawit.',
+    ingredients: [
+      '2 butir telur ayam',
+      '2 siung bawang merah (iris tipis)',
+      '1 siung bawang putih (iris tipis)',
+      '3 buah cabai rawit pedas (iris serong)',
+      '3 sdm kecap manis',
+      '1/2 sdt saus tiram',
+      '50 ml air hangat',
+      'Secukupnya garam, lada bubuk, minyak goreng'
+    ],
+    steps: [
+      'Goreng telur ceplok satu per satu hingga matang. Tiriskan.',
+      'Panaskan sedikit minyak, tumis bawang putih, bawang merah, dan cabai rawit hingga harum.',
+      'Masukkan air hangat, kecap manis, saus tiram, garam, dan lada bubuk. Aduk rata hingga kuah mendidih.',
+      'Masukkan telur ceplok. Balik sekali agar kecap meresap ke telur.',
+      'Masak hingga kuah kecap sedikit mengental menyusut, angkat, lalu sajikan.'
+    ],
+    fridgeFreeTips: 'Telur ayam awet disimpan di suhu ruang ber-AC atau sirkulasi udara baik hingga 14 hari. Kecap manis tahan berbulan-bulan tanpa disimpan di kulkas.'
+  },
+  {
+    id: 10,
+    name: 'Tumis Kacang Panjang Tempe',
+    cost: 'Rp 6.000 - Rp 8.000',
+    servings: '2 Porsi',
+    tags: ['Tempe', 'Sayur'],
+    time: '15 Menit',
+    desc: 'Tumis sayur kacang panjang renyah berpadu tempe gurih dengan bumbu iris serbaguna.',
+    ingredients: [
+      '1 ikat kecil kacang panjang (potong ukuran 3 cm)',
+      '1/2 papan tempe (potong korek api tebal)',
+      '3 siung bawang merah (iris tipis)',
+      '2 siung bawang putih (iris tipis)',
+      '2 buah cabai merah (iris serong)',
+      '1 sdm kecap manis & 1 sdm saus tiram',
+      'Secukupnya garam, gula pasir, air (sekitar 50 ml)',
+      'Minyak goreng secukupnya'
+    ],
+    steps: [
+      'Goreng tempe setengah kering agar tidak terlalu keras saat ditumis, tiriskan.',
+      'Tumis bawang merah, bawang putih, dan cabai merah hingga wangi harum.',
+      'Masukkan potongan kacang panjang, aduk merata. Tuangkan sedikit air agar kacang layu.',
+      'Masukkan tempe goreng, kecap manis, saus tiram, garam, dan gula pasir. Aduk rata.',
+      'Masak 3-4 menit sampai kacang matang tapi masih renyah garing. Angkat.'
+    ],
+    fridgeFreeTips: 'Kacang panjang mentah tahan disimpan di suhu ruang kering teduh selama 2-3 hari. Tempe mentah tahan di suhu ruang sejuk selama 1-2 hari.'
+  },
+  {
+    id: 11,
+    name: 'Tahu Bejek Telur Daun Bawang',
+    cost: 'Rp 6.000 - Rp 8.000',
+    servings: '2 Porsi',
+    tags: ['Telur', 'Tahu'],
+    time: '12 Menit',
+    desc: 'Tahu hancur yang ditumis cepat bersama telur kocok dan irisan daun bawang. Praktis dan lezat!',
+    ingredients: [
+      '3 buah tahu putih sedang',
+      '1 butir telur ayam',
+      '1 batang daun bawang (iris tipis)',
+      '2 siung bawang putih (cincang halus)',
+      '2 siung bawang merah (iris tipis)',
+      '1/2 sdt garam & 1/2 sdt kaldu bubuk',
+      '1/4 sdt merica bubuk',
+      '1 sdm minyak goreng'
+    ],
+    steps: [
+      'Hancurkan tahu putih menggunakan garpu dalam mangkuk hingga berbutir kasar (jangan terlalu halus).',
+      'Kocok telur bersama sedikit garam dan merica bubuk.',
+      'Panaskan minyak, tumis bawang putih dan bawang merah sampai harum kecokelatan.',
+      'Masukkan tahu bejek. Aduk sampai kandungan air tahu menyusut.',
+      'Tuangkan kocokan telur secara merata di atas tahu, masukkan daun bawang, lalu aduk orak-arik hingga telur matang menyatu dengan tahu. Sajikan.'
+    ],
+    fridgeFreeTips: 'Tahu putih tahan tanpa kulkas dengan direndam air matang dingin yang rutin diganti airnya. Daun bawang awet dibungkus akarnya dengan tisu basah.'
+  },
+  {
+    id: 12,
+    name: 'Sambal Tempe Goang Pedas',
+    cost: 'Rp 5.000 - Rp 6.000',
+    servings: '1-2 Porsi',
+    tags: ['Tempe'],
+    time: '10 Menit',
+    desc: 'Tempe goreng gurih dipenyet kasar di atas sambal mentah bawang putih kencur yang super pedas mantap.',
+    ingredients: [
+      '1/2 papan tempe (potong tebal)',
+      '1 siung bawang putih (cincang) & 1/2 sdt ketumbar (dilarutkan air garam)',
+      '1 siung bawang putih mentah (untuk sambal)',
+      '10 buah cabai rawit (sesuai selera)',
+      '1 ruas kencur (sekitar 1 cm, opsional)',
+      '1/2 sdt garam & 1/2 sdt gula pasir',
+      '2 sdm minyak goreng panas bekas goreng tempe'
+    ],
+    steps: [
+      'Rendam tempe di air garam ketumbar bawang putih. Goreng tempe hingga matang kecokelatan kering, tiriskan.',
+      'Untuk sambal: Ulek cabai rawit, bawang putih mentah, kencur, garam, dan gula di atas cobek hingga setengah halus.',
+      'Siram sambal dengan minyak goreng panas mendidih bekas tempe tadi. Aduk rata.',
+      'Letakkan tempe goreng hangat di atas sambal goang, lalu bejek/penyet kasar hingga tempe menyatu dengan sambal. Sajikan.'
+    ],
+    fridgeFreeTips: 'Bumbu sambal mentah (cabai, bawang, kencur) sangat awet disimpan kering di suhu ruang kamar kos bulanan. Tempe goreng kering tahan disimpan seharian.'
+  },
+  {
+    id: 13,
+    name: 'Tumis Kol Orak-Arik Telur',
+    cost: 'Rp 5.000 - Rp 7.000',
+    servings: '2 Porsi',
+    tags: ['Telur', 'Sayur'],
+    time: '12 Menit',
+    desc: 'Kol iris renyah ditumis gurih manis bersama telur orak-arik. Murah, cepat matang, seratnya tinggi.',
+    ingredients: [
+      '1/4 buah kol ukuran sedang (iris kasar memanjang)',
+      '1 butir telur ayam',
+      '2 siung bawang putih (cincang halus)',
+      '3 siung bawang merah (iris tipis)',
+      '3 buah cabai rawit merah (iris serong)',
+      '1 sdm saus tiram',
+      '1 sdt kecap asin',
+      'Secukupnya garam, gula, merica bubuk, minyak goreng'
+    ],
+    steps: [
+      'Goreng telur kocok, orak-arik hingga matang bergumpal kasar, sisihkan di pinggir wajan.',
+      'Tumis bawang putih, bawang merah, dan cabai rawit dengan sedikit minyak hingga wangi harum.',
+      'Masukkan irisan kol, lalu aduk kol bersama telur orak-arik.',
+      'Tambahkan saus tiram, kecap asin, garam, gula, dan merica. Aduk cepat di atas api besar selama 2-3 menit hingga kol layu tapi renyah. Angkat.'
+    ],
+    fridgeFreeTips: 'Kol bulat utuh sangat awet tanpa kulkas berminggu-minggu selama daun luarnya dibiarkan utuh. Kupas daun seperlunya saja saat akan dimasak.'
+  },
+  {
+    id: 14,
+    name: 'Gulai Tahu Tempe Praktis',
+    cost: 'Rp 8.000 - Rp 10.000',
+    servings: '2-3 Porsi',
+    tags: ['Tahu', 'Tempe'],
+    time: '25 Menit',
+    desc: 'Gulai tahu tempe berkuah kuning gurih menggunakan bumbu instan dan krimer bubuk pengganti santan.',
+    ingredients: [
+      '1/2 papan tempe (potong segitiga sedang)',
+      '4 buah tahu putih (potong segitiga sedang)',
+      '1 bungkus bumbu gulai bubuk instan (misal Desaku)',
+      '2 sdm krimer bubuk (sebagai pengganti santan yang awet di kos)',
+      '1 batang serai (memarkan) & 2 lembar daun jeruk',
+      '400 ml air',
+      'Secukupnya garam dan gula'
+    ],
+    steps: [
+      'Goreng tahu dan tempe hingga berkulit tipis kekuningan agar tidak mudah hancur saat digulai.',
+      'Larutkan bumbu gulai bubuk instan dengan 50 ml air.',
+      'Tumis larutan bumbu gulai, serai, dan daun jeruk dengan sedikit minyak hingga wangi matang meletup.',
+      'Tuangkan sisa air (350 ml) ke wajan, biarkan mendidih.',
+      'Masukkan tahu dan tempe goreng, lalu masukkan krimer bubuk perlahan sambil diaduk rata hingga kuah mengental gurih.',
+      'Tambahkan garam dan gula, masak dengan api kecil selama 10 menit agar bumbu meresap. Angkat.'
+    ],
+    fridgeFreeTips: 'Krimer bubuk kemasan dan bumbu gulai instan kering sangat awet ditaruh di rak kamar kos. Tahu tempe digoreng dulu agar tahan seharian tanpa asam.'
   }
 ];
 
