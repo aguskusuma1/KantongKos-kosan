@@ -90,7 +90,7 @@ export default function ExpenseHistory({ expenses, totalBudget, onDeleteExpense,
   const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
 
   return (
-    <div className="glass-panel animate-fade-in" style={{ marginTop: '24px', padding: '20px' }}>
+    <div className="glass-panel glow-panel animate-fade-in" style={{ marginTop: '24px', padding: '20px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
         <Calendar size={20} color="var(--primary)" />
         <h2 style={{ fontSize: '1.2rem', margin: 0 }}>Kalender Pengeluaran</h2>
