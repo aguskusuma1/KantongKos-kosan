@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Plus } from 'lucide-react';
+import { Plus, PlusCircle } from 'lucide-react';
 
 export default function ExpenseForm({ onAddExpense }) {
   const todayStr = new Date(new Date().getTime() - (new Date().getTimezoneOffset() * 60000)).toISOString().split('T')[0];
@@ -32,7 +32,10 @@ export default function ExpenseForm({ onAddExpense }) {
 
   return (
     <div className="glass-panel" style={{ padding: '20px' }} role="region" aria-label="Form Catat Pengeluaran Baru">
-      <h3 style={{ fontSize: '1.1rem', marginBottom: '16px' }}>Catat Pengeluaran Baru</h3>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
+        <PlusCircle size={20} color="var(--primary)" />
+        <h3 style={{ fontSize: '1.1rem', margin: 0 }}>Catat Pengeluaran Baru</h3>
+      </div>
       <form onSubmit={handleSubmit}>
         <div className="input-group">
           <input 
