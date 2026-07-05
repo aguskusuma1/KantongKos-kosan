@@ -73,35 +73,63 @@ export default function TunanetraAccessibility({
 
   // 1. Shortcut: Triple Click/Tap Global untuk toggle Mode Tunanetra
   useEffect(() => {
-    let clickCount = 0;
-    let lastClickTime = 0;
+    let tapCount = 0;
+    let lastTapTime = 0;
+    let lastTouchTime = 0;
+
+    const handleToggle = () => {
+      setTunanetraMode(prev => {
+        const nextVal = !prev;
+        localStorage.setItem('ab_tunanetra_mode', nextVal ? 'true' : 'false');
+        if (nextVal) {
+          speakText("Fitur tunanetra diaktifkan. Ketuk dua kali untuk memilih.", true);
+        } else {
+          speakText("Fitur tunanetra dinonaktifkan.", true);
+        }
+        return nextVal;
+      });
+    };
 
     const handleGlobalClick = (e) => {
-      const currentTime = Date.now();
-      if (currentTime - lastClickTime < 400) {
-        clickCount++;
-      } else {
-        clickCount = 1;
-      }
-      lastClickTime = currentTime;
+      // Hindari double-count dari event simulasi sentuh di mobile
+      if (Date.now() - lastTouchTime < 800) return;
 
-      if (clickCount === 3) {
-        clickCount = 0; // Reset
-        setTunanetraMode(prev => {
-          const nextVal = !prev;
-          localStorage.setItem('ab_tunanetra_mode', nextVal ? 'true' : 'false');
-          if (nextVal) {
-            speakText("Fitur tunanetra diaktifkan. Ketuk dua kali untuk memilih.", true);
-          } else {
-            speakText("Fitur tunanetra dinonaktifkan.", true);
-          }
-          return nextVal;
-        });
+      const currentTime = Date.now();
+      if (currentTime - lastTapTime < 450) {
+        tapCount++;
+      } else {
+        tapCount = 1;
+      }
+      lastTapTime = currentTime;
+
+      if (tapCount === 3) {
+        tapCount = 0; // Reset
+        handleToggle();
+      }
+    };
+
+    const handleGlobalTouch = () => {
+      lastTouchTime = Date.now();
+      const currentTime = Date.now();
+      if (currentTime - lastTapTime < 450) {
+        tapCount++;
+      } else {
+        tapCount = 1;
+      }
+      lastTapTime = currentTime;
+
+      if (tapCount === 3) {
+        tapCount = 0; // Reset
+        handleToggle();
       }
     };
 
     window.addEventListener('click', handleGlobalClick);
-    return () => window.removeEventListener('click', handleGlobalClick);
+    window.addEventListener('touchend', handleGlobalTouch);
+    return () => {
+      window.removeEventListener('click', handleGlobalClick);
+      window.removeEventListener('touchend', handleGlobalTouch);
+    };
   }, [setTunanetraMode]);
 
   // 2. Navigasi dengan Sentuhan (Double Tap to Click)
@@ -153,7 +181,9 @@ export default function TunanetraAccessibility({
         const tagName = interactiveEl.tagName.toLowerCase();
         
         if (tagName === 'input') {
-          const typeLabel = interactiveEl.type === 'number' ? 'angka' : interactiveEl.type === 'date' ? 'tanggal' : 'teks';
+          const originalInputMode = interactiveEl.getAttribute('data-original-inputmode') || interactiveEl.getAttribute('inputmode');
+          const isNum = interactiveEl.type === 'number' || originalInputMode === 'numeric';
+          const typeLabel = isNum ? 'angka' : interactiveEl.type === 'date' ? 'tanggal' : 'teks';
           elLabel = `Kolom input ${typeLabel}. ${interactiveEl.getAttribute('aria-label') || interactiveEl.placeholder || 'Kosong'}`;
         } else if (tagName === 'button') {
           elLabel = `Tombol. ${interactiveEl.getAttribute('aria-label') || interactiveEl.innerText || 'Tanpa keterangan'}`;
@@ -187,7 +217,9 @@ export default function TunanetraAccessibility({
       const target = e.target;
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) {
         setFocusedInput(target);
-        setInputType(target.type || 'text');
+        const originalInputMode = target.getAttribute('data-original-inputmode') || target.getAttribute('inputmode');
+        const type = originalInputMode === 'numeric' ? 'numeric' : (target.type || 'text');
+        setInputType(type);
         // Nonaktifkan keyboard native di mobile
         target.setAttribute('inputmode', 'none');
       }
@@ -244,38 +276,55 @@ export default function TunanetraAccessibility({
       return;
     }
 
+    let observer = null;
+
     const disableNativeKeyboard = () => {
+      if (observer) observer.disconnect();
       const inputs = document.querySelectorAll('input, textarea');
       inputs.forEach(input => {
         // Simpan inputmode asli
         if (!input.hasAttribute('data-original-inputmode')) {
           input.setAttribute('data-original-inputmode', input.getAttribute('inputmode') || '');
         }
-        input.setAttribute('inputmode', 'none');
+        if (input.getAttribute('inputmode') !== 'none') {
+          input.setAttribute('inputmode', 'none');
+        }
 
         // Simpan readonly asli dan paksa readonly = true
         if (!input.hasAttribute('data-original-readonly')) {
           input.setAttribute('data-original-readonly', input.hasAttribute('readonly') ? 'true' : 'false');
         }
-        input.setAttribute('readonly', 'true');
+        if (input.getAttribute('readonly') !== 'true') {
+          input.setAttribute('readonly', 'true');
+        }
       });
+      if (observer) {
+        observer.observe(document.body, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ['inputmode', 'readonly']
+        });
+      }
     };
 
     disableNativeKeyboard();
 
-    const observer = new MutationObserver(() => {
+    observer = new MutationObserver(() => {
       disableNativeKeyboard();
     });
 
     observer.observe(document.body, {
       childList: true,
-      subtree: true
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['inputmode', 'readonly']
     });
 
     return () => {
       observer.disconnect();
     };
-  }, [tunanetraMode, focusedInput]);
+  }, [tunanetraMode]);
 
   // 4. Gestur Sapuan Layar (Swipe Gesture)
   useEffect(() => {
@@ -506,8 +555,8 @@ export default function TunanetraAccessibility({
       const transcript = event.results[0][0].transcript;
       let finalVal = transcript;
       
-      // Jika input bertipe number, bersihkan teks non-angka
-      if (inputType === 'number') {
+      // Jika input bertipe number atau bernilai numeric, bersihkan teks non-angka
+      if (inputType === 'number' || inputType === 'numeric') {
         // Konversi kata angka bahasa Indonesia sederhana
         let parsed = transcript.toLowerCase();
         parsed = parsed.replace(/juta/g, '000000');
@@ -581,7 +630,7 @@ export default function TunanetraAccessibility({
   );
 
   // Render Virtual Accessibility Keyboard
-  const isNumeric = inputType === 'number';
+  const isNumeric = inputType === 'number' || inputType === 'numeric';
   const isDate = inputType === 'date';
   
   const numKeys = [

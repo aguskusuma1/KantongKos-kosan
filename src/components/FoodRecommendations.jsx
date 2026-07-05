@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { 
-  Utensils, MapPin, Tag, Flame, Coffee, Pizza, ShoppingBag, Star, Leaf, X, 
-  ExternalLink, BadgeCheck, Search, ChefHat, BookOpen, Info, Clock, Coins, ChevronRight 
+  Utensils, MapPin, Flame, Coffee, Pizza, ShoppingBag, Star, Leaf, X, 
+  ExternalLink, BadgeCheck, Search, ChefHat, BookOpen, Info, Clock, Coins 
 } from 'lucide-react';
 import { speakText } from '../lib/tts';
 
@@ -986,7 +986,32 @@ export default function FoodRecommendations() {
                 type="text"
                 placeholder="Cari bahan (telur, tahu, tempe, kol...)"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setSearchQuery(val);
+                  const query = val.toLowerCase().trim();
+                  if (!query) {
+                    setRecipeFilter('Semua');
+                  } else if (query.includes('tempe')) {
+                    setRecipeFilter('Tempe');
+                  } else if (query.includes('tahu')) {
+                    setRecipeFilter('Tahu');
+                  } else if (query.includes('telur') || query.includes('telor')) {
+                    setRecipeFilter('Telur');
+                  } else if (
+                    query.includes('sayur') || 
+                    query.includes('kangkung') || 
+                    query.includes('bayam') || 
+                    query.includes('wortel') || 
+                    query.includes('kol') || 
+                    query.includes('kubis') || 
+                    query.includes('sawi')
+                  ) {
+                    setRecipeFilter('Sayur');
+                  } else {
+                    setRecipeFilter('Semua');
+                  }
+                }}
                 style={{
                   background: 'transparent',
                   border: 'none',
@@ -998,7 +1023,10 @@ export default function FoodRecommendations() {
               />
               {searchQuery && (
                 <button 
-                  onClick={() => setSearchQuery('')}
+                  onClick={() => {
+                    setSearchQuery('');
+                    setRecipeFilter('Semua');
+                  }}
                   aria-label="Bersihkan pencarian"
                   style={{ background: 'transparent', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer', padding: '2px' }}
                 >
@@ -1021,6 +1049,7 @@ export default function FoodRecommendations() {
                   key={pill}
                   onClick={() => {
                     setRecipeFilter(pill);
+                    setSearchQuery('');
                     const voiceOn = localStorage.getItem('ab_voice_narrator') === 'true';
                     if (voiceOn) speakText(`Menyaring resep dengan kategori ${pill}.`);
                   }}

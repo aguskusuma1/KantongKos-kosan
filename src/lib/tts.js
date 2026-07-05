@@ -1,5 +1,4 @@
 // Utilitas Text-to-Speech (TTS) untuk Aksesibilitas
-let currentUtterance = null;
 
 /**
  * Menyuarakan teks yang diberikan menggunakan Web Speech API.
@@ -43,9 +42,8 @@ export function speakText(text, force = true) {
   // Pengaturan nada dan kecepatan
   const isTunanetra = localStorage.getItem('ab_tunanetra_mode') === 'true';
   utterance.pitch = 1.0;
-  utterance.rate = isTunanetra ? 1.0 : 0.95; // Dinormalkan menjadi 1.0 untuk tunanetra agar lebih mudah dipahami
+  utterance.rate = isTunanetra ? 0.8 : 0.8; // Dilambatkan menjadi 0.8 agar lebih mudah didengar dan dipahami oleh tunanetra/aksesibilitas
 
-  currentUtterance = utterance;
   window.speechSynthesis.speak(utterance);
 }
 
