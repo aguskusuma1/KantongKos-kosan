@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Wallet, Calendar, CalendarDays, ArrowLeft } from 'lucide-react';
 
 export default function BudgetSetup({ onSave }) {
@@ -11,12 +11,21 @@ export default function BudgetSetup({ onSave }) {
     setStep(2);
   };
 
+  const handleAmountChange = (e) => {
+    const value = e.target.value;
+    const clean = value.replace(/[^0-9]/g, '');
+    const formatted = clean ? new Intl.NumberFormat('id-ID').format(clean) : '';
+    setAmount(formatted);
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!amount || isNaN(amount) || Number(amount) <= 0) return;
+    const rawValue = amount.replace(/[^0-9]/g, '');
+    const numericAmount = Number(rawValue);
+    if (!numericAmount || isNaN(numericAmount) || numericAmount <= 0) return;
     
     // Pass the raw amount and the selected mode
-    onSave(Number(amount), mode);
+    onSave(numericAmount, mode);
   };
 
   return (
@@ -100,18 +109,20 @@ export default function BudgetSetup({ onSave }) {
                 Total Budget {mode === 'mingguan' ? 'Per Minggu' : 'Bulan Ini'} (Rp)
               </label>
               <input 
-                type="number" 
+                type="text" 
+                inputMode="numeric"
+                pattern="[0-9.]*"
                 className="input-field" 
-                placeholder={mode === 'mingguan' ? "Contoh: 350000" : "Contoh: 1500000"}
+                placeholder={mode === 'mingguan' ? "Contoh: 350.000" : "Contoh: 1.500.000"}
                 value={amount}
-                onChange={(e) => setAmount(e.target.value)}
+                onChange={handleAmountChange}
                 autoFocus
               />
             </div>
 
             {mode === 'mingguan' && amount && (
               <div style={{ background: 'var(--panel-track-bg)', padding: '12px', borderRadius: 'var(--radius-sm)', marginBottom: '16px', fontSize: '0.9rem' }}>
-                Budget Anda: <strong>Rp {Number(amount).toLocaleString('id-ID')} / minggu</strong>
+                Budget Anda: <strong>Rp {amount} / minggu</strong>
               </div>
             )}
 

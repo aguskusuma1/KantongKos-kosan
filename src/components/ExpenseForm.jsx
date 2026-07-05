@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Plus } from 'lucide-react';
 
 export default function ExpenseForm({ onAddExpense }) {
@@ -8,12 +8,21 @@ export default function ExpenseForm({ onAddExpense }) {
   const [date, setDate] = useState(todayStr);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const handleAmountChange = (e) => {
+    const value = e.target.value;
+    const clean = value.replace(/[^0-9]/g, '');
+    const formatted = clean ? new Intl.NumberFormat('id-ID').format(clean) : '';
+    setAmount(formatted);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!amount || isNaN(amount) || Number(amount) <= 0) return;
+    const rawValue = amount.replace(/[^0-9]/g, '');
+    const numericAmount = Number(rawValue);
+    if (!numericAmount || isNaN(numericAmount) || numericAmount <= 0) return;
     
     setIsSubmitting(true);
-    await onAddExpense(Number(amount), desc, date);
+    await onAddExpense(numericAmount, desc, date);
     
     setAmount('');
     setDesc('');
@@ -27,11 +36,13 @@ export default function ExpenseForm({ onAddExpense }) {
       <form onSubmit={handleSubmit}>
         <div className="input-group">
           <input 
-            type="number" 
+            type="text" 
+            inputMode="numeric"
+            pattern="[0-9.]*"
             className="input-field" 
-            placeholder="Nominal (Rp)"
+            placeholder="Nominal (Rp) (Contoh: 50.000)"
             value={amount}
-            onChange={(e) => setAmount(e.target.value)}
+            onChange={handleAmountChange}
             required
             aria-label="Nominal pengeluaran dalam Rupiah"
           />

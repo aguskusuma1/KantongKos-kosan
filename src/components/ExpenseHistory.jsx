@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Calendar, FileText, Activity, Edit2, Trash2, Check, X } from 'lucide-react';
 
 export default function ExpenseHistory({ expenses, totalBudget, onDeleteExpense, onEditExpense }) {
@@ -13,7 +13,8 @@ export default function ExpenseHistory({ expenses, totalBudget, onDeleteExpense,
 
   const handleEditClick = (exp) => {
     setEditingId(exp.id);
-    setEditAmount(exp.amount);
+    const formatted = exp.amount ? new Intl.NumberFormat('id-ID').format(exp.amount) : '';
+    setEditAmount(formatted);
     setEditDesc(exp.description);
   };
 
@@ -21,8 +22,16 @@ export default function ExpenseHistory({ expenses, totalBudget, onDeleteExpense,
     setEditingId(null);
   };
 
+  const handleEditAmountChange = (e) => {
+    const value = e.target.value;
+    const clean = value.replace(/[^0-9]/g, '');
+    const formatted = clean ? new Intl.NumberFormat('id-ID').format(clean) : '';
+    setEditAmount(formatted);
+  };
+
   const handleSaveEdit = (id) => {
-    const numAmount = Number(editAmount);
+    const rawValue = editAmount.toString().replace(/[^0-9]/g, '');
+    const numAmount = Number(rawValue);
     if (onEditExpense && numAmount > 0) {
       onEditExpense(id, numAmount, editDesc);
       setEditingId(null);
@@ -234,9 +243,11 @@ export default function ExpenseHistory({ expenses, totalBudget, onDeleteExpense,
                       aria-label="Ubah nama pengeluaran"
                     />
                     <input 
-                      type="number" 
+                      type="text" 
+                      inputMode="numeric"
+                      pattern="[0-9.]*"
                       value={editAmount} 
-                      onChange={e => setEditAmount(e.target.value)} 
+                      onChange={handleEditAmountChange} 
                       placeholder="Nominal" 
                       className="input-field" 
                       style={{ padding: '8px', fontSize: '0.9rem' }} 
