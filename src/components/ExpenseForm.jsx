@@ -31,7 +31,7 @@ export default function ExpenseForm({ onAddExpense }) {
   };
 
   return (
-    <div className="glass-panel" style={{ padding: '20px' }} role="region" aria-label="Form Catat Pengeluaran Baru">
+    <div className="glass-panel glow-panel" style={{ padding: '20px' }} role="region" aria-label="Form Catat Pengeluaran Baru">
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
         <PlusCircle size={20} color="var(--primary)" />
         <h3 style={{ fontSize: '1.1rem', margin: 0 }}>Catat Pengeluaran Baru</h3>
