@@ -125,9 +125,9 @@ export default function ExpenseHistory({ expenses, totalBudget, onDeleteExpense,
           const isToday = d.dateStr === today.toISOString().split('T')[0];
           
           // Determine color scheme based on budget mapping
-          let bgColor = 'transparent';
-          let textColor = 'var(--text-primary)';
-          let borderColor = '1px solid transparent';
+          let bgColor = undefined;
+          let textColor = undefined;
+          let borderColor = undefined;
           
           if (d.hasExpense) {
             if (d.isOver) {
@@ -152,17 +152,12 @@ export default function ExpenseHistory({ expenses, totalBudget, onDeleteExpense,
             <button
               key={d.dateStr}
               onClick={() => setSelectedDate(d.dateStr)}
+              className="calendar-day-btn"
               style={{
                 background: bgColor,
                 color: textColor,
                 border: borderColor,
-                borderRadius: 'var(--radius-sm)',
-                padding: '8px 0',
-                cursor: 'pointer',
-                fontWeight: isSelected || d.hasExpense ? '600' : '400',
-                transition: 'all 0.2s ease',
-                position: 'relative',
-                minHeight: '40px'
+                fontWeight: isSelected || d.hasExpense ? '600' : undefined
               }}
               aria-label={`Tanggal ${d.day} ${monthNames[currentMonth]} ${currentYear}. ${d.hasExpense ? (d.isOver ? 'Pengeluaran melebihi limit' : 'Pengeluaran aman') : 'Tidak ada pengeluaran'}. ${isSelected ? 'Saat ini terpilih.' : ''}`}
             >

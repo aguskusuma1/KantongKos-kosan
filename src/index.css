@@ -296,3 +296,55 @@ p {
   box-shadow: none !important;
   border: 2px solid #ffffff !important;
 }
+
+/* Calendar Day Buttons styling for tactile/interactive feedback */
+.calendar-day-btn {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  color: var(--text-primary);
+  border-radius: var(--radius-sm);
+  padding: 8px 0;
+  cursor: pointer;
+  font-weight: 400;
+  transition: all 0.2s ease-in-out;
+  position: relative;
+  min-height: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+}
+
+[data-theme='light'] .calendar-day-btn {
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+
+.calendar-day-btn:hover {
+  background: rgba(59, 130, 246, 0.15) !important;
+  border-color: rgba(59, 130, 246, 0.4) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+  z-index: 10;
+}
+
+.calendar-day-btn:active {
+  transform: translateY(0);
+}
+
+[data-theme='light'] .calendar-day-btn:hover {
+  background: rgba(37, 99, 235, 0.1) !important;
+  border-color: rgba(37, 99, 235, 0.3) !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+}
+
+[data-theme='high-contrast'] .calendar-day-btn {
+  background: #000000;
+  border: 1px solid #ffffff !important;
+}
+
+[data-theme='high-contrast'] .calendar-day-btn:hover {
+  border-color: #ffff00 !important;
+  color: #ffff00 !important;
+}
